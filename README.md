@@ -3,57 +3,106 @@
 Ableton Live control surface script for the Novation Launchkey MK3: everything the stock
 Launchkey MK3 script does, plus a 16-step drum sequencer on the pads (like the Launchkey MK4's).
 
-## Install
+**[Download the user guide (PDF)](docs/Launchkey-Seq-User-Guide.pdf)**
 
-Needs Ableton Live 12 and a Novation Launchkey MK3 (tested with Live 12.4 and the 37-key model).
+## User guide
+
+### What you need
+
+- Ableton Live 12 (tested with 12.4)
+- Novation Launchkey MK3 (tested with the 37-key model)
+
+### 1. Install
+
 On macOS:
 
 ```bash
+git clone https://github.com/zayansalman/launchkey-mk3-step.git
+cd launchkey-mk3-step
 ./install.sh
 ```
 
-On Windows, copy the `Launchkey_MK3_Step` folder to `Documents\Ableton\User Library\Remote Scripts`
-and rename it `Launchkey_Seq`.
+On Windows, download this repo, copy the `Launchkey_MK3_Step` folder to
+`Documents\Ableton\User Library\Remote Scripts` and rename it `Launchkey_Seq`.
 
-Live lists it as **Launchkey Seq**. In **Settings → Link, Tempo & MIDI**, set the Launchkey's
-Control Surface row to *Launchkey Seq*, with Input *Launchkey MK3 37 (LKMK3 DAW Out)* and Output
-*Launchkey MK3 37 (LKMK3 DAW In)*.
+### 2. Set up Live
 
-## Use
+1. Restart Live.
+2. Open **Settings → Link, Tempo & MIDI**.
+3. In the Launchkey's row, set:
+   - Control Surface: **Launchkey Seq**
+   - Input: **Launchkey MK3 37 (LKMK3 DAW Out)**
+   - Output: **Launchkey MK3 37 (LKMK3 DAW In)**
 
-Select a track with a Drum Rack, then **hold Shift and press the 5th pad on the bottom row**
-(Custom Mode 1). The pads become 16 steps for the selected drum. Press Shift + the 5th pad again,
-or pick any other pad mode, to leave.
+### 3. Make your first beat
 
-| Control | In step mode |
+1. In Session View, select a MIDI track with a Drum Rack.
+2. Hold **Shift** and press the **5th pad on the bottom row** (Custom Mode 1). The screen shows
+   *Step Sequencer* and the drum's name.
+3. Tap pads to add hits. The first tap on an empty slot creates a one-bar clip.
+4. Press **Play** in Live and launch the clip if it isn't already playing.
+5. Press **▲** or **▼** to move to another drum, and keep tapping.
+
+To leave, tap **Shift** on its own, or pick another pad mode.
+
+### Pads and buttons
+
+| Do this | What happens |
 | --- | --- |
-| Pads | Top row = steps 1–8, bottom row = 9–16. Tap to add a hit, tap a hit to remove it. |
-| ► (right of the pads) | Hold it and tap a step to make the hit accented (909 style); again to un-accent. |
-| ▲ / ▼ | Next / previous drum (loaded Drum Rack pads only). |
-| Hold a step + turn a pot | Edits only the held hit(s). |
-| Pot 1 Velocity | The drum's velocity (accents stay on top). |
-| Pot 2 Accent | How much louder accented hits are, for the whole clip. |
-| Pot 3 Swing | Swing for the selected drum only, 50% (straight) to 75%, like a TR-909's shuffle or an MPC's 16th swing (the groove of "Revolution 909" or UK garage). It pushes that drum's 16ths between the 8ths later (pads 2, 4, 6… at 1/16); hits on the beat and on the "and" stay on the grid. A drum that plays only 8ths has nothing to swing, and the screen says "no 16ths". Swing doesn't depend on Pot 6, and it selects the drum's notes in Live's clip view. Live can't overlap two hits of one drum, so a hit swung into the next one is trimmed; it gets its length back when you turn swing down. |
-| Shift + Pot 3 | The same swing for every drum, like the TR-909's master shuffle (the screen says "all drums"). Turning Pot 3 without Shift then changes just the selected drum again. |
-| Pot 4 Length | Note length, 10%–400% of a step. |
-| Pot 5 Chance | Probability that the drum's hits play. |
-| Pot 6 Steps | Step size: 1/32, 1/16T, 1/16, 1/8T, 1/8, 1/4. |
-| Pot 7 Page | Which part of a longer clip the pads show. |
-| Pot 8 Bars | Loop length 1, 2, 4 or 8 bars (growing copies the pattern). |
+| Tap an empty pad | Adds a hit. Top row is steps 1–8, bottom row 9–16. |
+| Tap a lit pad | Removes the hit. |
+| Hold **►** (right of the pads) and tap a step | Accents the hit, or un-accents it. |
+| **▲** / **▼** | Next / previous drum (loaded Drum Rack pads only). |
+| Hold one or more steps and turn pot 1, 4 or 5 | Changes velocity, length or chance for those hits only. |
 
-Pad colours: track colour = hit, white = accented hit, grey/green = playhead, dim = beat markers.
-The first tap on an empty slot creates a one-bar clip there. The screen shows the drum's name and
-each pot's value as you turn it.
+### Pots
 
-Notes:
-- Accented hits are marked with release velocity 127 (Drum Racks ignore release velocity).
-- The pots only work in step mode while the pot mode isn't one of the Custom pot modes.
-- Holding Device Select or using the "…" (Navigation) button returns to the sequencer afterwards.
-- In step mode the Launchkey already shows its Session layout, so it doesn't tell Live about
-  Shift + Session. A Shift press with nothing else in it is taken as Shift + Session.
-- Pot 6 (Steps) sets how much time each pad covers. At 1/16 the 16 pads are one bar; at 1/32
-  they're half a bar (Pot 7 shows the second half); at 1/8 they're two bars, so with a one-bar
-  loop pads 9-16 stay dark.
+| Pot | Name | What it does | Range |
+| --- | --- | --- | --- |
+| 1 | Velocity | How hard the selected drum hits (accents stay on top) | 1–127 |
+| 2 | Accent | How much louder accented hits are, whole clip | +0 to +127 |
+| 3 | Swing | Delays the selected drum's off-beat 16ths | 50% (straight) – 75% |
+| Shift + 3 | Swing | The same swing for every drum | 50% – 75% |
+| 4 | Length | Note length of the selected drum, as a share of one step | 10% – 400% |
+| 5 | Chance | How often the selected drum's hits play | 1% – 100% |
+| 6 | Steps | How much time one pad covers | 1/32, 1/16T, 1/16, 1/8T, 1/8, 1/4 |
+| 7 | Page | Which part of a longer clip the pads show | Depends on clip length |
+| 8 | Bars | Loop length (making it longer copies the pattern) | 1, 2, 4, 8 |
+
+The pots jump to their physical position as soon as you turn them.
+
+### Pad colours
+
+| Colour | Meaning |
+| --- | --- |
+| Track colour | Hit |
+| White | Accented hit |
+| Grey | Playhead on an empty step |
+| Green | Playhead on a hit |
+| Dim | Beat marker |
+| Off | Empty step, or past the end of the loop |
+
+### If something's wrong
+
+| Problem | Fix |
+| --- | --- |
+| **Launchkey Seq** isn't in the list | Run `./install.sh` again and restart Live. |
+| Screen says *Load a Drum Rack* | Select a track that has a Drum Rack. |
+| Screen says *Pick empty slot* | Select an empty clip slot on the drum track. |
+| Screen says *no 16ths* | Swing only moves off-beat 16ths. Add some (pads 2, 4, 6… at 1/16). |
+| Pots do nothing | Switch the pots out of the Custom pot modes. |
+| The pads left step mode by themselves | Tapping Shift on its own leaves it. Press Shift + 5th pad to return. |
+| An Arrangement View clip won't show | The sequencer edits Session View clips only. |
+
+### Good to know
+
+- Live's Undo works on everything the sequencer does.
+- Holding Device Select or using the **…** button returns to the sequencer afterwards.
+- Swing keeps hits on the beat and the "and" on the grid. A hit swung into the next one of the
+  same drum is shortened, and gets its length back when you turn swing down.
+- Turning the swing pot also selects the moved notes in Live's clip view.
+- At 1/16 the 16 pads are one bar, at 1/32 half a bar, at 1/8 two bars.
+- Accents are saved in the clip as release velocity 127, which Drum Racks ignore.
 
 ## Tests
 
