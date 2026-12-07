@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Source of Launchkey-Seq-User-Guide.pdf. Keep in step with the README; rebuild with docs/build-pdf.sh -->
+<html lang="en"><head><meta charset="utf-8"><title>Launchkey Seq - User Guide</title>
+<style>
+@page { size: A4; margin: 14mm; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #16181d; margin: 0;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1 { font-size: 24pt; margin: 0; }
+h2 { font-size: 12.5pt; margin: 13px 0 5px; padding-bottom: 3px; border-bottom: 2px solid #16181d; }
+.sub { color: #555b66; margin: 2px 0 0; }
+ol, ul { margin: 4px 0; padding-left: 20px; } li { margin: 2px 0; }
+code, pre { font: 9pt Menlo, Consolas, monospace; }
+pre { background: #f1f2f4; padding: 7px 10px; border-radius: 4px; margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 2.5px 7px; border-bottom: 1px solid #d9dce1; }
+th { background: #f1f2f4; }
+tr, .keep { break-inside: avoid; }
+.page { break-before: page; } .page h2:first-child { margin-top: 0; }
+.panel { background: #1d1f24; color: #fff; border-radius: 8px; padding: 12px; margin-top: 6px; }
+.grid { display: grid; grid-template-columns: 52px repeat(8, 1fr) 52px; gap: 6px; text-align: center; }
+.pot, .pad, .btn { display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 8pt; }
+.pot { width: 46px; height: 46px; border: 2px solid #9aa0ab; border-radius: 50%; justify-self: center; }
+.pot b, .pad b { font-size: 11pt; }
+.pad { height: 38px; border: 1px solid #6b707b; border-radius: 4px; }
+.btn { height: 38px; background: #3a3e47; border-radius: 4px; }
+.accent { background: #e8861a; } .mode { background: #3f7ee8; border-color: #3f7ee8; }
+.names { font-size: 8pt; color: #cfd3da; margin: 3px 0 10px; }
+.sw { display: inline-block; width: 10px; height: 10px; border: 1px solid #777; margin-right: 6px; }
+</style></head><body>
+
+<h1>Launchkey Seq</h1>
+<p class="sub">A 16-step drum sequencer for the Novation Launchkey MK3 in Ableton Live 12. User guide.</p>
+
+<h2>1. Install (once)</h2>
+<p>macOS:</p>
+<pre>git clone https://github.com/zayansalman/launchkey-mk3-step.git
+cd launchkey-mk3-step
+./install.sh</pre>
+<p>Windows: download the repo, copy the <code>Launchkey_MK3_Step</code> folder to
+<code>Documents\Ableton\User Library\Remote Scripts</code> and rename it <code>Launchkey_Seq</code>.</p>
+
+<h2>2. Set up Live (once)</h2>
+<ol>
+<li>Restart Live.</li>
+<li>Open <b>Settings → Link, Tempo &amp; MIDI</b>.</li>
+<li>In the Launchkey's row set Control Surface to <b>Launchkey Seq</b>, Input to
+<b>Launchkey MK3 37 (LKMK3 DAW Out)</b> and Output to <b>Launchkey MK3 37 (LKMK3 DAW In)</b>.</li>
+</ol>
+
+<h2>3. Make your first beat</h2>
+<ol>
+<li>In Session View, select a MIDI track with a Drum Rack.</li>
+<li>Hold <b>Shift</b> and press the <b>5th pad on the bottom row</b>. The screen shows <i>Step Sequencer</i>.</li>
+<li>Tap pads to add hits. The first tap on an empty slot creates a one-bar clip.</li>
+<li>Press <b>Play</b> in Live and launch the clip if it isn't already playing.</li>
+<li>Press <b>▲</b> or <b>▼</b> to move to another drum, and keep tapping.</li>
+<li>To leave, tap <b>Shift</b> on its own, or pick another pad mode.</li>
+</ol>
+
+<h2>The controls in step mode</h2>
+<div class="panel keep">
+<div class="grid">
+<span></span><div class="pot"><b>1</b></div><div class="pot"><b>2</b></div><div class="pot"><b>3</b></div><div class="pot"><b>4</b></div><div class="pot"><b>5</b></div><div class="pot"><b>6</b></div><div class="pot"><b>7</b></div><div class="pot"><b>8</b></div><span></span>
+</div>
+<div class="grid names"><span></span><span>Velocity</span><span>Accent</span><span>Swing</span><span>Length</span><span>Chance</span><span>Steps</span><span>Page</span><span>Bars</span><span></span></div>
+<div class="grid">
+<div class="btn">▲ drum</div><div class="pad"><b>1</b></div><div class="pad"><b>2</b></div><div class="pad"><b>3</b></div><div class="pad"><b>4</b></div><div class="pad"><b>5</b></div><div class="pad"><b>6</b></div><div class="pad"><b>7</b></div><div class="pad"><b>8</b></div><div class="btn accent">► accent</div>
+<div class="btn">▼ drum</div><div class="pad"><b>9</b></div><div class="pad"><b>10</b></div><div class="pad"><b>11</b></div><div class="pad"><b>12</b></div><div class="pad mode"><b>13</b>Shift: on</div><div class="pad"><b>14</b></div><div class="pad"><b>15</b></div><div class="pad"><b>16</b></div><span></span>
+</div>
+</div>
+
+<div class="page">
+<h2>Pads and buttons</h2>
+<table>
+<tr><th style="width:42%">Do this</th><th>What happens</th></tr>
+<tr><td>Tap an empty pad</td><td>Adds a hit.</td></tr>
+<tr><td>Tap a lit pad</td><td>Removes the hit.</td></tr>
+<tr><td>Hold <b>►</b> and tap a step</td><td>Accents the hit, or un-accents it.</td></tr>
+<tr><td><b>▲</b> / <b>▼</b></td><td>Next / previous drum (loaded Drum Rack pads only).</td></tr>
+<tr><td>Hold steps and turn pot 1, 4 or 5</td><td>Changes velocity, length or chance for those hits only.</td></tr>
+</table>
+
+<h2>Pots</h2>
+<table>
+<tr><th>Pot</th><th style="width:55%">What it does</th><th>Range</th></tr>
+<tr><td>1 Velocity</td><td>How hard the selected drum hits (accents stay on top)</td><td>1–127</td></tr>
+<tr><td>2 Accent</td><td>How much louder accented hits are, whole clip</td><td>+0 to +127</td></tr>
+<tr><td>3 Swing</td><td>Delays the selected drum's off-beat 16ths</td><td>50% (straight) – 75%</td></tr>
+<tr><td>Shift + 3</td><td>The same swing for every drum</td><td>50% – 75%</td></tr>
+<tr><td>4 Length</td><td>Note length of the selected drum, as a share of one step</td><td>10% – 400%</td></tr>
+<tr><td>5 Chance</td><td>How often the selected drum's hits play</td><td>1% – 100%</td></tr>
+<tr><td>6 Steps</td><td>How much time one pad covers</td><td>1/32, 1/16T, 1/16, 1/8T, 1/8, 1/4</td></tr>
+<tr><td>7 Page</td><td>Which part of a longer clip the pads show</td><td>Depends on length</td></tr>
+<tr><td>8 Bars</td><td>Loop length (making it longer copies the pattern)</td><td>1, 2, 4, 8</td></tr>
+</table>
+<p>The pots jump to their physical position as soon as you turn them. Live's Undo works on everything.</p>
+
+<h2>Pad colours</h2>
+<table>
+<tr><th style="width:42%">Colour</th><th>Meaning</th></tr>
+<tr><td>Track colour</td><td>Hit</td></tr>
+<tr><td><span class="sw" style="background:#fff"></span>White</td><td>Accented hit</td></tr>
+<tr><td><span class="sw" style="background:#9a9a9a"></span>Grey</td><td>Playhead on an empty step</td></tr>
+<tr><td><span class="sw" style="background:#27b34a"></span>Green</td><td>Playhead on a hit</td></tr>
+<tr><td><span class="sw" style="background:#4a4a4a"></span>Dim</td><td>Beat marker</td></tr>
+<tr><td><span class="sw" style="background:#000"></span>Off</td><td>Empty step, or past the end of the loop</td></tr>
+</table>
+
+<h2>If something's wrong</h2>
+<table>
+<tr><th style="width:42%">Problem</th><th>Fix</th></tr>
+<tr><td><b>Launchkey Seq</b> isn't in the list</td><td>Run <code>./install.sh</code> again and restart Live.</td></tr>
+<tr><td>Screen says <i>Load a Drum Rack</i></td><td>Select a track that has a Drum Rack.</td></tr>
+<tr><td>Screen says <i>Pick empty slot</i></td><td>Select an empty clip slot on the drum track.</td></tr>
+<tr><td>Screen says <i>no 16ths</i></td><td>Add off-beat 16ths (pads 2, 4, 6… at 1/16).</td></tr>
+<tr><td>Pots do nothing</td><td>Switch the pots out of the Custom pot modes.</td></tr>
+<tr><td>Pads left step mode by themselves</td><td>A tap on Shift leaves it. Press Shift + 5th pad to return.</td></tr>
+<tr><td>Arrangement clip won't show</td><td>The sequencer edits Session View clips only.</td></tr>
+</table>
+</div>
+</body></html>
